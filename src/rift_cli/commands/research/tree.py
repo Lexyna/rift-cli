@@ -22,6 +22,8 @@ def tree(game: GameData) -> None:
         res = registry_research[key]
         research_tree: Tree = Tree(key)
         
+        show: bool = False
+
         for need in res.needs:
 
             need_key = need[0]
@@ -32,6 +34,7 @@ def tree(game: GameData) -> None:
 
 
             if need_key in game.research:
+                show = True
                 col = color.orange
                 lv_has = game.research[need_key].level
 
@@ -41,7 +44,8 @@ def tree(game: GameData) -> None:
             research_tree.add(f"[{col}]{need_key} ({lv_has}/{need_lv})")
             pass
 
-        tree_list.append(research_tree)
+        if show or len(registry_research[key].needs) == 0:
+            tree_list.append(research_tree)
         pass
 
     coloumns = Columns(tree_list)
