@@ -1,4 +1,7 @@
 
+from attr import dataclass
+
+@dataclass
 class Reserach:
-    level: int
-    name: str
+    level: int = 1
+    needs: list[(str, int)] = []

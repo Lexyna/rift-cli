@@ -11,3 +11,8 @@ class BUILDING_ID:
     COLLECTOR = "collector"
     HARVESTER = "harvester"
     GASSIPHON = "siphon"
+
+class RESEARCH_ID:
+    TEST1 = "test1"
+    TEST2 = "test2"
+    TEST3 = "test3"

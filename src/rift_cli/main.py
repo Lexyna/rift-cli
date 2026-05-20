@@ -10,6 +10,7 @@ from rift_cli.commands.generic.resources import resources
 from rift_cli.commands.generic.status import status
 from rift_cli.commands.generic.test import test
 from rift_cli.commands.planets.planets import planets
+from rift_cli.commands.research.research import research
 from rift_cli.data.game.gamedata import GameData
 from rift_cli.display.console import console
 from rift_cli.functions.generic import game
@@ -51,6 +52,7 @@ cli.add_command(resources)
 cli.add_command(test)
 cli.add_command(planets)
 cli.add_command(buildings)
+cli.add_command(research)
 
 if __name__ == '__main__':
     cli()
