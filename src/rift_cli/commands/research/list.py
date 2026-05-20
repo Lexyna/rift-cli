@@ -10,15 +10,8 @@ from rift_cli.display.console import console
 @game_ctx
 def list(game: GameData) -> None:
 
-    console.log(f"Total of {len(registry_research)} research objects")
+    console.log(f"Unlocked {len(game.research)} of {len(registry_research)} total research nodes")
 
-    # list all for now
-    for item in registry_research:
+    for item in game.research:
         console.log(f"{item}")
-        
-        for need in registry_research[item].needs:
-            console.log(f" - {need} ")
-            pass
-        pass
-
     pass
