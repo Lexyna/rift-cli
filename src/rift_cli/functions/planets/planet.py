@@ -1,14 +1,52 @@
-from rift_cli.data.resources import Deposit, Grade, Resource, ResourceType
+import random
+
+from rift_cli.data.depthtable import roll_depth, roll_extraction_diff, roll_grade, roll_res_lv
+from rift_cli.data.resources import Deposit, Resource, ResourceType
 from rift_cli.functions.generic.generators import generate_id, generate_planet_name
 from rift_cli.data.planetdata import PlanetData
 
-def create_planet() -> PlanetData:
+BASE_AMOUNTS: dict[ResourceType, int] = {
+    ResourceType.METAL: 4000,
+    ResourceType.MINERAL: 3000,
+    ResourceType.CRYSTAL: 2000,
+    ResourceType.LIQUID: 2500,
+    ResourceType.ORGANIC: 2500,
+    ResourceType.GAS: 2000,
+}
+
+def create_deposit(res_type: ResourceType | None = None,
+                   depth: int | None = None,
+                   extraction_diff: int | None = None) -> Deposit:
+
+    if res_type is None:
+        res_type = random.choice(list(ResourceType))
+
+    if depth is None:
+        depth = roll_depth()
+
+    if extraction_diff is None:
+        extraction_diff = roll_extraction_diff(depth)
+
+    amount: int = BASE_AMOUNTS[res_type] * depth * extraction_diff
+
+    resource = Resource(grade=roll_grade(depth),
+                        type=res_type,
+                        amount=amount,
+                        lv=roll_res_lv(depth))
+
+    return Deposit(resource=resource, extraction_diff=extraction_diff, depth=depth)
+
+def create_planet(starting: bool = False) -> PlanetData:
     data = PlanetData(generate_id(), generate_planet_name(), 3)
 
-    metal_deposit = Deposit(Resource(amount=4000))
-    crystal_deposit = Deposit(Resource(type=ResourceType.CRYSTAL, amount=2000))
+    if starting:
+        data.deposits.append(create_deposit(ResourceType.METAL, depth=1, extraction_diff=1))
+        data.deposits.append(create_deposit(ResourceType.CRYSTAL, depth=1, extraction_diff=1))
+        remaining: int = random.randint(1, 6)
+    else:
+        remaining: int = random.randint(3, 8)
 
-    data.deposits.append(metal_deposit)
-    data.deposits.append(crystal_deposit)
+    for _ in range(remaining):
+        data.deposits.append(create_deposit())
+
     return data
-

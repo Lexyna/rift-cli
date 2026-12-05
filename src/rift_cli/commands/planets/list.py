@@ -29,7 +29,7 @@ def list(game: GameData) -> None:
 
         resources: str = ""
         for res in p.deposits:
-            resources += f"[{res.resource.type.col}]" + res.resource.type.name + f"[/{res.resource.type.col}] "
+            resources += f"[{res.resource.type.col}]" + res.resource.type.name + f"(d{res.depth})" + f"[/{res.resource.type.col}] "
         planet_table.add_row(f"[{color.yellow}]{p.name}",
                             f"[{color.cyan}]{p.id}",
                     f"[{color.magenta}]{system_names.get(p.id, '-')}",

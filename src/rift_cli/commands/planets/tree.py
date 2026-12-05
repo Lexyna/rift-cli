@@ -34,7 +34,7 @@ def tree(game: GameData) -> None:
             resource_brnach = planet_tree.add("Resources")
             for value in p.deposits:
                 res = value.resource
-                resource_brnach.add(print_resource(res))
+                resource_brnach.add(print_resource(res) + f" [dim](depth {value.depth}, diff {value.extraction_diff})[/dim]")
 
         tree_list.append(system_tree)
 

@@ -50,8 +50,9 @@ class Resource:
 
 @dataclass
 class Deposit:
-    resource: Resource = field(default_factory=Resource())
+    resource: Resource = field(default_factory=Resource)
     extraction_diff: int = 1
+    depth: int = 1
 
 def print_resource(res: Resource) -> str:
     return f"{res.grade.format()} {res.type.format()}({number_to_roman(res.lv)}): [{color.green}]{format_number(res.amount)}[/{color.green}]"

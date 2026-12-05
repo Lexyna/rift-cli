@@ -47,7 +47,8 @@ def create_new_game_state(ticks: int, paused: bool) -> GameData:
     game.last_update = time.time()
 
     for i in range(10):
-        system, planets = create_system()
+        # The first planet of the first system is the starting planet
+        system, planets = create_system(starting=(i == 0))
         game.systems[system.id] = system
         for planet in planets:
             game.planets[planet.id] = planet

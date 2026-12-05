@@ -49,7 +49,7 @@ def show_tree(game: GameData, system_id: str) -> None:
         resource_branch = planet_tree.add("Resources")
         for value in p.deposits:
             res = value.resource
-            resource_branch.add(print_resource(res))
+            resource_branch.add(print_resource(res) + f" [dim](depth {value.depth}, diff {value.extraction_diff})[/dim]")
 
     console.log(system_tree)
     pass
@@ -73,7 +73,7 @@ def show_table(game: GameData, system_id: str) -> None:
 
         resources: str = ""
         for res in p.deposits:
-            resources += f"[{res.resource.type.col}]" + res.resource.type.name + f"[/{res.resource.type.col}] "
+            resources += f"[{res.resource.type.col}]" + res.resource.type.name + f"(d{res.depth})" + f"[/{res.resource.type.col}] "
 
         planet_table.add_row(f"[{color.yellow}]{p.name}",
                             f"[{color.cyan}]{p.id}",
