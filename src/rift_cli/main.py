@@ -11,6 +11,7 @@ from rift_cli.commands.generic.status import status
 from rift_cli.commands.generic.test import test
 from rift_cli.commands.planets.planets import planets
 from rift_cli.commands.research.research import research
+from rift_cli.commands.systems.systems import systems
 from rift_cli.data.game.gamedata import GameData
 from rift_cli.display.console import console
 from rift_cli.functions.generic import game
@@ -21,7 +22,7 @@ from rift_cli.utils.vars import RIFT_FOLDER
 @click.pass_context
 def cli(ctx: click.Context):
     
-    # TODO: Add better check with route to init or aboard
+    # TODO: Add better check with route to init
     if not os.path.isdir(RIFT_FOLDER):
         return
 
@@ -53,6 +54,7 @@ cli.add_command(test)
 cli.add_command(planets)
 cli.add_command(buildings)
 cli.add_command(research)
+cli.add_command(systems)
 
 if __name__ == '__main__':
     cli()
