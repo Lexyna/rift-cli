@@ -12,3 +12,5 @@ wheels/
 # rift-cli
 .rft-cli
 .rift-cli/**
+
+.gitattributes
