@@ -30,7 +30,7 @@ def create_new_game_state(ticks: int, paused: bool) -> GameData:
     # Test data: start with a couple of unlocked research nodes so the
     # research tree shows unlocked, in-progress and locked requirements.
     research: dict[str, Reserach] = {
-        RESEARCH_ID.TEST1: Reserach(level=1),
+        RESEARCH_ID.TEST1: Reserach(level=2),
         RESEARCH_ID.TEST2: Reserach(level=2),
     }
 

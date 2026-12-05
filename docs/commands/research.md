@@ -6,18 +6,24 @@ Track unlocked research and the nodes that are available next.
 
 | Command | Description |
 | --- | --- |
-| [`research list`](#research-list) | List unlocked research and the total node count. |
+| [`research list`](#research-list) | List unlocked and available research. |
 | [`research tree`](#research-tree) | Show needed research and the status of its requirements. |
 
 ## research list
 
-List unlocked research and show how many nodes are unlocked in total.
+List unlocked research and research that can be started now, plus the total
+number of nodes.
 
 ```bash
 rift-cli research list
 ```
 
 Options: none.
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Research is already unlocked. |
+| Blue | Research is available: every prerequisite is unlocked at the needed level. |
 
 <!-- TODO: Document research ids and progression. -->
 

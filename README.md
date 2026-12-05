@@ -38,7 +38,7 @@ rift-cli status
 | `rift-cli buildings build <name> <planet_id>` | Construct a building on a planet. |
 | `rift-cli buildings destroy <id>` | Remove a building. |
 | `rift-cli buildings status` | Show the status of your buildings. |
-| `rift-cli research list` | List unlocked research. |
+| `rift-cli research list` | List unlocked and available research. |
 | `rift-cli research tree` | Show needed research and requirement status. |
 | `rift-cli test` | Development command. |
 
