@@ -14,3 +14,4 @@ wheels/
 .rift-cli/**
 
 .gitattributes
+graphify-out/*
