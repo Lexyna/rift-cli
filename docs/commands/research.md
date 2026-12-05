@@ -7,7 +7,7 @@ Track unlocked research and the nodes that are available next.
 | Command | Description |
 | --- | --- |
 | [`research list`](#research-list) | List unlocked research and the total node count. |
-| [`research tree`](#research-tree) | Show available research nodes and their requirements. |
+| [`research tree`](#research-tree) | Show needed research and the status of its requirements. |
 
 ## research list
 
@@ -23,7 +23,8 @@ Options: none.
 
 ## research tree
 
-Show research nodes that are available or in progress, with their requirements.
+Show every research node that is not unlocked yet, together with the research
+it needs.
 
 ```bash
 rift-cli research tree
@@ -31,4 +32,14 @@ rift-cli research tree
 
 Options: none.
 
-<!-- TODO: Document requirement colours and unlock rules. -->
+Requirements are colour-coded:
+
+| Colour | Meaning |
+| --- | --- |
+| Green | Requirement is unlocked at the needed level. |
+| Yellow | Requirement is unlocked but still below the needed level. |
+| Red | Requirement is not unlocked. |
+
+Unlocked research is hidden because it is no longer needed.
+
+<!-- TODO: Document unlock rules and the future "research in progress" state. -->

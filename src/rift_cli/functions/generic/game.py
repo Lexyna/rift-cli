@@ -1,12 +1,13 @@
 import time
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from rift_cli.data.buildings.building_union import BUILDING_UNION
 from rift_cli.data.game.gamedata import GameData
 from rift_cli.data.game.optiondata import OptionData
 from rift_cli.data.planetdata import PlanetData
+from rift_cli.data.reserach.research import Reserach
 from rift_cli.data.resources import Resource
-from rift_cli.utils.vars import RIFT_FOLDER, STATE_PATH
+from rift_cli.utils.vars import RESEARCH_ID, RIFT_FOLDER, STATE_PATH
 from rift_cli.data.buildings.building_registry import registry_building
 from rift_cli.functions.planets.planet import create_planet
 from rift_cli.display.console import console
@@ -20,10 +21,18 @@ class GameSaveData(BaseModel):
     resources: dict[str, Resource]
     planets: dict[str, PlanetData]
     buildings: dict[str, BUILDING_UNION]
+    research: dict[str, Reserach] = Field(default_factory=dict)
 
 def create_new_game_state(ticks: int, paused: bool) -> GameData:
     
     game_options: OptionData = OptionData(ticks, paused)
+
+    # Test data: start with a couple of unlocked research nodes so the
+    # research tree shows unlocked, in-progress and locked requirements.
+    research: dict[str, Reserach] = {
+        RESEARCH_ID.TEST1: Reserach(level=1),
+        RESEARCH_ID.TEST2: Reserach(level=2),
+    }
 
     game: GameData = GameData(options=game_options, 
                               current_tick=0, 
@@ -31,7 +40,8 @@ def create_new_game_state(ticks: int, paused: bool) -> GameData:
                               credits=1000, 
                               buildings={}, 
                               planets={}, 
-                              resources={})
+                              resources={},
+                              research=research)
 
     game.last_update = time.time()
 
@@ -54,7 +64,8 @@ def load_game() -> GameData:
         credits=game_save.credits,
         resources=game_save.resources,
         planets=game_save.planets,
-        buildings=game_save.buildings
+        buildings=game_save.buildings,
+        research=game_save.research
     )
 
     return game_state
@@ -72,7 +83,8 @@ def save_game(game: GameData) -> None:
         credits=game.credits,
         resources=game.resources,
         planets=game.planets,
-        buildings=game.buildings
+        buildings=game.buildings,
+        research=game.research
     )
 
     with open(STATE_PATH, "w") as f:

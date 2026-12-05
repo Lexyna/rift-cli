@@ -1,54 +1,46 @@
-
 from rich.columns import Columns
 from rich.tree import Tree
-from rift_cli.display.console import console
-from rift_cli.data.game.gamedata import GameData, game_ctx
-from rift_cli.data.reserach.reserach_registry import registry_research
 
 import click
 
+from rift_cli.data.game.gamedata import GameData, game_ctx
+from rift_cli.data.reserach.reserach_registry import registry_research
+from rift_cli.display.console import console
 from rift_cli.utils.colors import color
+
+
+def requirement_status(game: GameData, need_key: str, need_lv: int) -> tuple[str, int]:
+    """Return the display colour and current level for a research requirement."""
+    if need_key not in game.research:
+        return color.red, 0
+
+    level: int = game.research[need_key].level
+
+    if level >= need_lv:
+        return color.green, level
+
+    return color.yellow, level
+
 
 @click.command
 @game_ctx
 def tree(game: GameData) -> None:
-    
     tree_list: list[Tree] = []
 
-    for key in registry_research:
+    for key, research in registry_research.items():
         if key in game.research:
             continue
 
-        res = registry_research[key]
-        research_tree: Tree = Tree(key)
-        
-        show: bool = False
+        research_tree: Tree = Tree(f"[{color.red}]{key}[/{color.red}]")
 
-        for need in res.needs:
+        for need_key, need_lv in research.needs:
+            col, level = requirement_status(game, need_key, need_lv)
+            research_tree.add(f"[{col}]{need_key} ({level}/{need_lv})[/{col}]")
 
-            need_key = need[0]
-            need_lv = need[1]
+        tree_list.append(research_tree)
 
-            col = color.red
-            lv_has: int = 0
+    if not tree_list:
+        console.log("All research unlocked")
+        return
 
-
-            if need_key in game.research:
-                show = True
-                col = color.orange
-                lv_has = game.research[need_key].level
-
-                if lv_has >= need_lv:
-                    col = color.green
-
-            research_tree.add(f"[{col}]{need_key} ({lv_has}/{need_lv})")
-            pass
-
-        if show or len(registry_research[key].needs) == 0:
-            tree_list.append(research_tree)
-        pass
-
-    coloumns = Columns(tree_list)
-    console.log(coloumns)
-
-    pass
+    console.log(Columns(tree_list))

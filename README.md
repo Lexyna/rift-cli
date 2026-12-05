@@ -39,7 +39,7 @@ rift-cli status
 | `rift-cli buildings destroy <id>` | Remove a building. |
 | `rift-cli buildings status` | Show the status of your buildings. |
 | `rift-cli research list` | List unlocked research. |
-| `rift-cli research tree` | Show available research nodes. |
+| `rift-cli research tree` | Show needed research and requirement status. |
 | `rift-cli test` | Development command. |
 
 Every command also supports `--help` for its full usage.
