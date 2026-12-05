@@ -1,8 +1,5 @@
 # Documentation
 
-Index of the Rift CLI documentation. Each command has its own page under
-[`commands/`](commands/); add details there as the game grows.
-
 ## Guides
 
 - [Getting started](getting-started.md)
