@@ -23,6 +23,7 @@ def list(game: GameData) -> None:
     planet_table.add_column("id")
     planet_table.add_column("system")
     planet_table.add_column("slots")
+    planet_table.add_column("position")
     planet_table.add_column("deposits")
 
     for p in game.planets.values():
@@ -34,6 +35,7 @@ def list(game: GameData) -> None:
                             f"[{color.cyan}]{p.id}",
                     f"[{color.magenta}]{system_names.get(p.id, '-')}",
                     f"{len(p.slots)}/{p.max_slots}",
+                    f"{p.position:.2f} ls",
                     resources)
         pass
 

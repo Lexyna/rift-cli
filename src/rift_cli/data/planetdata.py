@@ -8,3 +8,4 @@ class PlanetData:
     max_slots: int 
     slots: list[str] = field(default_factory=list)
     deposits: list[Deposit] = field(default_factory=list)
+    position: float = 0.0

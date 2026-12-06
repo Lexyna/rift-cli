@@ -7,8 +7,10 @@ import click
 
 from rift_cli.data.resources import print_resource
 from rift_cli.data.systemdata import SystemData
+from rift_cli.data.planetdata import PlanetData
 from rift_cli.display.console import console
 from rift_cli.utils.colors import color
+from rift_cli.functions.planets.planet import planet_distance
 
 @click.command
 @game_ctx
@@ -61,12 +63,18 @@ def show_tree(game: GameData, system_id: str) -> None:
 
     system_tree = Tree(f"[{color.magenta}]{system.name}[/{color.magenta}] ({len(system.planets)} planets)")
 
+    prev: PlanetData | None = None
     for planet_id in system.planets:
         if not planet_id in game.planets:
             continue
         p = game.planets[planet_id]
 
-        planet_tree = system_tree.add(f"[{color.yellow}]{p.name}[/{color.yellow}] ({len(p.slots)}/{p.max_slots})")
+        position_info = f"{p.position:.2f} ls from star"
+        if prev is not None:
+            position_info += f", {planet_distance(prev, p):.2f} ls from {prev.name}"
+
+        planet_tree = system_tree.add(f"[{color.yellow}]{p.name}[/{color.yellow}] ({len(p.slots)}/{p.max_slots}) [dim]({position_info})[/dim]")
+        prev = p
 
         building_branch = planet_tree.add("buildings")
         for id in p.slots:
@@ -91,8 +99,11 @@ def show_table(game: GameData, system_id: str) -> None:
     planet_table.add_column("name")
     planet_table.add_column("id")
     planet_table.add_column("slots")
+    planet_table.add_column("position")
+    planet_table.add_column("distance")
     planet_table.add_column("deposits")
 
+    prev: PlanetData | None = None
     for planet_id in system.planets:
         if not planet_id in game.planets:
             continue
@@ -105,7 +116,10 @@ def show_table(game: GameData, system_id: str) -> None:
         planet_table.add_row(f"[{color.yellow}]{p.name}",
                             f"[{color.cyan}]{p.id}",
                             f"{len(p.slots)}/{p.max_slots}",
+                            f"{p.position:.2f} ls",
+                            "-" if prev is None else f"{planet_distance(prev, p):.2f} ls",
                             resources)
+        prev = p
 
     console.log(planet_table)
     pass

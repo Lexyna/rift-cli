@@ -4,7 +4,7 @@ from rift_cli.data.game.gamedata import GameData
 from rift_cli.data.planetdata import PlanetData
 from rift_cli.data.systemdata import SystemData
 from rift_cli.functions.generic.generators import generate_id, generate_system_name
-from rift_cli.functions.planets.planet import create_planet
+from rift_cli.functions.planets.planet import create_planet, generate_planet_position
 
 MIN_DISTANCE_LY = 0.5
 MAX_DISTANCE_LY = 25.0
@@ -13,8 +13,12 @@ def create_system(starting: bool = False) -> tuple[SystemData, list[PlanetData]]
     system = SystemData(generate_id(), generate_system_name())
 
     planets: list[PlanetData] = []
+    prev_position = 0.0
     for i in range(random.randint(1, 8)):
         planet = create_planet(starting=starting and i == 0)
+        # planets are points on a line, 0 is the star; list order is neighbor order
+        planet.position = generate_planet_position(prev_position)
+        prev_position = planet.position
         system.planets.append(planet.id)
         planets.append(planet)
 

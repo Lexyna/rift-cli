@@ -14,6 +14,16 @@ BASE_AMOUNTS: dict[ResourceType, int] = {
     ResourceType.GAS: 2000,
 }
 
+MIN_PLANET_DISTANCE_LS = 20.0
+MAX_PLANET_DISTANCE_LS = 300.0
+
+def generate_planet_position(prev_position: float) -> float:
+    return round(prev_position + random.uniform(MIN_PLANET_DISTANCE_LS, MAX_PLANET_DISTANCE_LS), 2)
+
+def planet_distance(a: PlanetData, b: PlanetData) -> float:
+    """Distance between two planets in lightseconds."""
+    return round(abs(a.position - b.position), 2)
+
 def create_deposit(res_type: ResourceType | None = None,
                    depth: int | None = None,
                    extraction_diff: int | None = None) -> Deposit:
