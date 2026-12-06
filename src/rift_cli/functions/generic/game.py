@@ -10,7 +10,7 @@ from rift_cli.data.resources import Resource
 from rift_cli.data.systemdata import SystemData
 from rift_cli.utils.vars import RESEARCH_ID, RIFT_FOLDER, STATE_PATH
 from rift_cli.data.buildings.building_registry import registry_building
-from rift_cli.functions.systems.system import create_system
+from rift_cli.functions.systems.system import create_system_graph
 from rift_cli.display.console import console
 import os
 
@@ -46,12 +46,11 @@ def create_new_game_state(ticks: int, paused: bool) -> GameData:
 
     game.last_update = time.time()
 
-    for i in range(10):
-        # The first planet of the first system is the starting planet
-        system, planets = create_system(starting=(i == 0))
+    systems, planets = create_system_graph(10)
+    for system in systems:
         game.systems[system.id] = system
-        for planet in planets:
-            game.planets[planet.id] = planet
+    for planet in planets:
+        game.planets[planet.id] = planet
 
     return game
 

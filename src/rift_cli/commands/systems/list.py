@@ -16,6 +16,7 @@ def list(game: GameData) -> None:
     system_table.add_column("name")
     system_table.add_column("id")
     system_table.add_column("planets")
+    system_table.add_column("neighbors")
     system_table.add_column("planet names")
 
     for s in game.systems.values():
@@ -28,6 +29,7 @@ def list(game: GameData) -> None:
         system_table.add_row(f"[{color.yellow}]{s.name}",
                             f"[{color.cyan}]{s.id}",
                             f"{len(s.planets)}",
+                            f"{len(s.neighbors)}",
                             planet_names)
 
     console.log(system_table)

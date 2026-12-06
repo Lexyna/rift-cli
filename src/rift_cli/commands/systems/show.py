@@ -6,6 +6,7 @@ from rift_cli.data.game.gamedata import GameData, game_ctx
 import click
 
 from rift_cli.data.resources import print_resource
+from rift_cli.data.systemdata import SystemData
 from rift_cli.display.console import console
 from rift_cli.utils.colors import color
 
@@ -26,6 +27,32 @@ def show(game: GameData, system_id: str, table: bool) -> None:
         show_table(game, system_id)
     else:
         show_tree(game, system_id)
+
+    show_neighbors(game, system)
+    pass
+
+def show_neighbors(game: GameData, system: SystemData) -> None:
+
+    neighbor_table = Table(title=f"neighbors of [{color.yellow}]{system.name}[/{color.yellow}]")
+    neighbor_table.box = None
+
+    neighbor_table.add_column("name")
+    neighbor_table.add_column("id")
+    neighbor_table.add_column("distance")
+
+    for neighbor_id, distance in sorted(system.neighbors.items(), key=lambda kv: kv[1]):
+        if not neighbor_id in game.systems:
+            continue
+        n = game.systems[neighbor_id]
+
+        neighbor_table.add_row(f"[{color.yellow}]{n.name}",
+                               f"[{color.cyan}]{n.id}",
+                               f"{distance:.2f} ly")
+
+    if not system.neighbors:
+        neighbor_table.add_row("[dim]none", "[dim]-", "[dim]-")
+
+    console.log(neighbor_table)
     pass
 
 def show_tree(game: GameData, system_id: str) -> None:
